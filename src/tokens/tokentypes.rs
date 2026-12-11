@@ -1,28 +1,47 @@
-pub enum tokentype{
+#[derive(Debug, Clone, Copy)]
+pub enum TokenType {
     // Main operators
-        PLUS,
-        MINUS,
-        MULTIPLY,
-        DIVIDE,
-        EXPONATION,
-        LEFT_BRACKET,
-        RIGHT_BRACKET,
+    Plus,
+    Minus,
+    Multiply,
+    Divide,
+    Exponentiation,
+    LeftBracket,
+    RightBracket,
 
     // Comparsional, Relational and Other operators
-        EQUAL_TO,
-        NOT,
-        NOT_EQUAL_TO,
-        GREATER_THAN,
-        LESS_THAN,
-        GREATER_THAN_OR_EQUAL_TO,
-        LESS_THAN_OR_EQUAL_TO,
+    EqualTo,
+    Not,
+    NotEqualTo,
+    GreaterThan,
+    LessThan,
+    GreaterThanOrEqualTo,
+    LessThanOrEqualTo,
 
     // Whitespace
-        WHITESPACE,
+    Whitespace,
 
     // Variable
-        VARIABLE,
+    Variable,
 
     // Number
-        NUMBER,
+    Number,
+}
+
+impl TokenType {
+    pub fn return_precedence(self) -> u8 {
+        match self {
+            TokenType::EqualTo => 7,
+            TokenType::Minus => 6,
+            TokenType::Plus => 5,
+            TokenType::Multiply => 4,
+            TokenType::Divide => 3,
+            TokenType::Exponentiation => 2,
+            TokenType::RightBracket => 1,
+            TokenType::LeftBracket => 1,
+            TokenType::Variable => 0,
+            TokenType::Number => 0,
+            _ => 0,
+        }
+    }
 }

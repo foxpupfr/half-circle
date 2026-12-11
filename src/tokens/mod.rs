@@ -1,2 +1,2 @@
-pub mod tokentypes;
 pub mod token;
+pub mod tokentypes;

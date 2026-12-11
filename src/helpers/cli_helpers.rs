@@ -1,8 +1,8 @@
 use std::io;
 use std::io::Write;
 
-pub fn input(input_message : &str) -> String {
-    let mut captured_input : String = String::new();
+pub fn input(input_message: &str) -> String {
+    let mut captured_input: String = String::new();
     print!("{input_message}");
     io::stdout()
         .flush()
