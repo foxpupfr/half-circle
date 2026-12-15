@@ -22,10 +22,14 @@ pub enum TokenType {
     Whitespace,
 
     // Variable
-    Variable,
+    Variable(char),
 
-    // Number
-    Number,
+    // Constant
+    Constant(char),
+
+    // Numbers
+    Float(f64),
+    Integer(i64),
 }
 
 impl TokenType {
@@ -39,8 +43,10 @@ impl TokenType {
             TokenType::Exponentiation => 2,
             TokenType::RightBracket => 1,
             TokenType::LeftBracket => 1,
-            TokenType::Variable => 0,
-            TokenType::Number => 0,
+            TokenType::Variable(_) => 0,
+            TokenType::Constant(_) => 0,
+            TokenType::Float(_) => 0,
+            TokenType::Integer(_) => 0,
             _ => 0,
         }
     }
