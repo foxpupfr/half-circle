@@ -11,15 +11,12 @@ pub enum TokenType {
 
     // Comparsional, Relational and Other operators
     EqualTo,
-    Not,
+    Factorial,
     NotEqualTo,
     GreaterThan,
     LessThan,
     GreaterThanOrEqualTo,
     LessThanOrEqualTo,
-
-    // Whitespace
-    Whitespace,
 
     // Variable
     Variable(char),
@@ -36,18 +33,23 @@ impl TokenType {
     pub fn return_precedence(self) -> u8 {
         match self {
             TokenType::EqualTo => 7,
+            TokenType::GreaterThanOrEqualTo => 7,
+            TokenType::LessThanOrEqualTo => 7,
+            TokenType::GreaterThan => 7,
+            TokenType::LessThan => 7,
+            TokenType::NotEqualTo => 7,
             TokenType::Minus => 6,
             TokenType::Plus => 5,
             TokenType::Multiply => 4,
             TokenType::Divide => 3,
             TokenType::Exponentiation => 2,
-            TokenType::RightBracket => 1,
+            TokenType::Factorial => 2,
             TokenType::LeftBracket => 1,
+            TokenType::RightBracket => 1,
             TokenType::Variable(_) => 0,
             TokenType::Constant(_) => 0,
             TokenType::Float(_) => 0,
             TokenType::Integer(_) => 0,
-            _ => 0,
         }
     }
 }
